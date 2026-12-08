@@ -4,8 +4,8 @@ Gameplay specification for Starflake: typed YAML in `spec/`, Gherkin in `feature
 
 ```shell
 nix develop      # uv, Python, just
-just test        # lint, fetch the pinned ontology, then validate spec/ and features/
-just lint        # only lint and check the formatting of the Python files
+just test        # run lint, then validate spec/ and features/
+just lint        # fetch the pin, check Python with Ruff, and lint schema/ with LinkML
 just fetch       # only fetch the pinned ontology
 ```
 

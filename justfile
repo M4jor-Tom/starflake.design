@@ -1,11 +1,12 @@
 # Validate the whole specification.
-test: lint fetch
+test: lint
     uv run pytest
 
-# Lint and check the formatting of the Python files.
-lint:
+# Check the Python files and lint all authored LinkML modules.
+lint: fetch
     ruff check
     ruff format --check
+    uv run linkml-lint schema
 
 # Fetch the ontology release pinned in design.lock.
 fetch:
