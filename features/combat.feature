@@ -1,8 +1,8 @@
 Feature: Combat
   Firing, projectiles and damage. The Destruction feature covers what a hit to zero leaves.
 
-  Scenario: Holding fire fires every weapon of the ship class, each at its own fire rate
-    Given a pilot ship whose ship class has a weapon with a fire rate of 2 shots per second
+  Scenario: Holding fire fires every weapon of the ship blueprint, each at its own fire rate
+    Given a pilot ship whose ship blueprint has a weapon with a fire rate of 2 shots per second
     And another weapon with a fire rate of 5 shots per second
     When the player starts holding "fire"
     Then each weapon fires one projectile at once
@@ -49,7 +49,7 @@ Feature: Combat
     And the projectile disappears
 
   Scenario: Releasing fire does not let a weapon beat its fire rate
-    Given a pilot ship whose ship class has a weapon with a fire rate of 2 shots per second
+    Given a pilot ship whose ship blueprint has a weapon with a fire rate of 2 shots per second
     And the weapon has just fired
     When the player releases "fire" and holds it again 0.2 seconds later
     Then the weapon fires its next projectile 0.5 seconds after the previous one

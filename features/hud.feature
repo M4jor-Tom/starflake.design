@@ -7,7 +7,7 @@ Feature: HUD
     And every number is rounded to the "hud.number_decimals"
 
   Scenario: The fuel readout says when the tank is full
-    Given a pilot ship whose ship class has a fuel capacity of 100
+    Given a pilot ship whose ship blueprint has a fuel capacity of 100
     When the ship holds 40 fuel
     Then the HUD shows "fuel" and not "fuel_tank_full"
     When the ship holds 100 fuel

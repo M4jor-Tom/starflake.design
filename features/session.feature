@@ -3,9 +3,9 @@ Feature: Session
   A session is open-ended: nothing wins it or ends it.
 
   Scenario: A new solo session starts with full structure HP and an empty tank
-    Given the "session.starting_ship_class" has maximum structure HP of 100
+    Given the "session.starting_ship_blueprint" has maximum structure HP of 100
     When a solo session starts
-    Then the pilot ship is of the "session.starting_ship_class"
+    Then the pilot ship is built from the "session.starting_ship_blueprint"
     And the pilot ship is in the "session.starting_system"
     And the pilot ship has 100 structure HP and 0 fuel
     And the pilot ship is at rest at the arrival point of that star system, facing the star
@@ -20,7 +20,7 @@ Feature: Session
     And it has a raider pack with a count of 2
     When the pilot ship enters the star system
     Then the star system holds 5 asteroids of the field's asteroid type, each at its max integrity
-    And the star system holds 2 raider ships of the pack's raider type, each at the maximum structure HP of its ship class
+    And the star system holds 2 raider ships of the pack's raider type, each at the maximum structure HP of its ship blueprint
     And each of them is within the radius of its region, measured from the region's center
 
   Scenario: A revisited star system keeps its state

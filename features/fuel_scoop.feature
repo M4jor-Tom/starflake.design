@@ -1,9 +1,9 @@
 Feature: Fuel scoop
   How the pilot ship collects the fuel left by destroyed asteroids and raiders.
-  The scoop radius, tractor range and tractor speed are those of its ship class.
+  The scoop radius, tractor range and tractor speed are those of its ship blueprint.
 
   Background:
-    Given a pilot ship whose ship class has a scoop radius of 30 metres
+    Given a pilot ship whose ship blueprint has a scoop radius of 30 metres
     And a tractor range of 250 metres and a tractor speed of 220 metres per second
     And a fuel capacity of 100
 

@@ -34,17 +34,17 @@ Feature: Raider AI
   Scenario: With the pilot ship behind it, a raider yaws at the full turn rate toward the nearer side
     Given a raider ship that has detected the pilot ship behind it
     When the pilot ship is on its right
-    Then the raider ship yaws right at the turn rate of its ship class, without pitching
+    Then the raider ship yaws right at the turn rate of its ship blueprint, without pitching
     When the pilot ship is straight behind it
-    Then the raider ship yaws right at the turn rate of its ship class, without pitching
+    Then the raider ship yaws right at the turn rate of its ship blueprint, without pitching
     When the pilot ship is on its left
-    Then the raider ship yaws left at the turn rate of its ship class, without pitching
+    Then the raider ship yaws left at the turn rate of its ship blueprint, without pitching
 
   Scenario: A raider fires only in range and with the pilot ship inside its aim cone
     Given a raider ship that has detected the pilot ship
-    And the longest max range among the weapons of its ship class is 1500 metres
+    And the longest max range among the weapons of its ship blueprint is 1500 metres
     When the pilot ship is closer than 1500 metres and the angle between the raider's nose and the pilot ship's direction is less than the "raider_ai.aim_cone"
-    Then the raider ship fires every weapon of its ship class, each at its own fire rate
+    Then the raider ship fires every weapon of its ship blueprint, each at its own fire rate
     When the pilot ship is 1500 metres away or farther
     Then the raider ship does not fire
     When the angle between the raider's nose and the pilot ship's direction is the "raider_ai.aim_cone" or more

@@ -92,7 +92,7 @@ enums:
       fuel:
         description: Fuel the pilot ship holds.
       fuel_capacity:
-        description: Fuel capacity of its ship class.
+        description: Fuel capacity of its ship blueprint.
       target_name:
         description: Name of the selected jump target.
       fuel_missing:

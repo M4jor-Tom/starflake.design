@@ -38,8 +38,8 @@ classes:
     attributes:
       drag_fraction:
         description: >-
-          Deceleration of a ship without throttle, as a fraction of its ship
-          class acceleration.
+          Deceleration of a ship without throttle, as a fraction of the acceleration
+          specified by its ship blueprint.
         range: float
         required: true
         minimum_value: 0

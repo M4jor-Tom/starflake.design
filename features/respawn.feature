@@ -2,7 +2,7 @@ Feature: Respawn
   What happens when the pilot ship is destroyed.
 
   Scenario: A destroyed pilot ship comes back repaired at the arrival point, keeping its fuel
-    Given a pilot ship holding 35 fuel whose ship class has maximum structure HP of 100
+    Given a pilot ship holding 35 fuel whose ship blueprint has maximum structure HP of 100
     When a hit takes its structure HP to 0
     Then the ship has 100 structure HP
     And the ship holds 35 fuel

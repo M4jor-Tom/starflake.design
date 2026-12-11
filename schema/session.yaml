@@ -31,11 +31,11 @@ classes:
         range: integer
         required: true
         minimum_value: 1
-      starting_ship_class:
+      starting_ship_blueprint:
         description: >-
-          The ship class every new pilot ship is built from. An identifier of
+          The ship blueprint every new pilot ship is built from. An identifier of
           the galaxy the game loads, which the game resolves.
-        range: ShipClass
+        range: ShipBlueprint
         required: true
         inlined: false
       starting_system:
