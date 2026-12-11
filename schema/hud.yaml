@@ -12,7 +12,7 @@ default_range: string
 
 imports:
   - linkml:types
-  - ../.ontology/src/starflake_ontology/schema/starflake_ontology
+  - ../.ontology/src/starflake_ontology
 
 classes:
 
@@ -85,10 +85,10 @@ enums:
         description: Name of the star system the pilot ship is in.
       star_class:
         description: Spectral class of that system's star.
-      hull:
-        description: Hull of the pilot ship.
-      max_hull:
-        description: Maximum hull of its ship class.
+      structure_hp:
+        description: Current structure HP of the pilot ship.
+      structure_max_hp:
+        description: Maximum structure HP of the pilot ship.
       fuel:
         description: Fuel the pilot ship holds.
       fuel_capacity:

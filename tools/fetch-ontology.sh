@@ -7,10 +7,10 @@ cd "$(dirname "$0")/.."
 # shellcheck source=../design.lock
 source design.lock
 
-if [ "$(git -C .ontology describe --tags --exact-match 2>/dev/null)" = "$ONTOLOGY_REF" ] \
-  && [ "$(git -C .ontology rev-parse --show-toplevel)" = "$PWD/.ontology" ]; then
+if [ -d .ontology/.git ] && [ "$(git -C .ontology rev-parse HEAD)" = "$ONTOLOGY_REF" ]; then
   exit 0
 fi
 rm -rf .ontology
-git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$ONTOLOGY_REF" \
-  "${STARFLAKE_ONTOLOGY_REPO:-$ONTOLOGY_REPO}" .ontology
+git init --quiet .ontology
+git -C .ontology fetch --quiet --depth 1 "${STARFLAKE_ONTOLOGY_REPO:-$ONTOLOGY_REPO}" "$ONTOLOGY_REF"
+git -C .ontology -c advice.detachedHead=false checkout --quiet FETCH_HEAD

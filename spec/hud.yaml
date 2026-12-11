@@ -4,9 +4,9 @@ readouts:
   - id: system
     anchor: top_left
     text: "{system_name}  ·  class {star_class} star"
-  - id: hull
+  - id: structure_hp
     anchor: top_left
-    text: "Hull  {hull} / {max_hull}"
+    text: "Structure HP  {structure_hp} / {structure_max_hp}"
   - id: fuel
     anchor: top_left
     text: "Fuel  {fuel} / {fuel_capacity}"

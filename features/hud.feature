@@ -3,7 +3,7 @@ Feature: HUD
 
   Scenario: The permanent readouts are always shown
     Given a running session
-    Then the HUD shows "system", "hull", "counts", "crosshair" and "controls_help"
+    Then the HUD shows "system", "structure_hp", "counts", "crosshair" and "controls_help"
     And every number is rounded to the "hud.number_decimals"
 
   Scenario: The fuel readout says when the tank is full

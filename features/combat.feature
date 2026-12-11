@@ -29,13 +29,13 @@ Feature: Combat
     And the projectile disappears
 
   Scenario: A pilot projectile damages the raider ship it meets
-    Given a raider ship with 30 hull
+    Given a raider ship with 30 structure HP
     And a projectile fired by the pilot ship from a weapon with a damage of 10
     When the path of the projectile passes within the "flight.ship_hit_radius" of the raider ship
-    Then the raider ship has 20 hull
+    Then the raider ship has 20 structure HP
     And the projectile disappears
 
-  Scenario: Damage never takes integrity or hull below zero
+  Scenario: Damage never takes integrity or structure HP below zero
     Given an asteroid with 5 integrity
     When it is hit by a projectile from a weapon with a damage of 10
     Then the asteroid has 0 integrity
@@ -45,7 +45,7 @@ Feature: Combat
     When the path of the projectile passes through an asteroid or another raider ship
     Then the asteroid or raider ship is not damaged and the projectile flies on
     When the path of the projectile passes within the "flight.ship_hit_radius" of the pilot ship
-    Then the pilot ship loses 10 hull
+    Then the pilot ship loses 10 structure HP
     And the projectile disappears
 
   Scenario: Releasing fire does not let a weapon beat its fire rate

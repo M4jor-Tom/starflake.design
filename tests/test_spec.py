@@ -34,7 +34,7 @@ def hud_fields() -> set[str]:
 
 
 def placeholders(template: str) -> set[str]:
-    """`{hull}` gives "hull"; `{key:jump}` gives "key:jump"."""
+    """`{structure_hp}` gives "structure_hp"; `{key:jump}` gives "key:jump"."""
     return {
         f"{field}:{spec}" if spec else field
         for _, field, spec, _ in Formatter().parse(template)
